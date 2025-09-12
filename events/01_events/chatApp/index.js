@@ -1,0 +1,28 @@
+const ChatRoom = require('./chatRoom');
+
+const chat = new ChatRoom();
+
+chat.on('join', (user) => {
+    console.log(`${user} joined the chat`);
+});
+
+chat.on('message', ({ user, message }) => {
+    console .log(`${user}: ${message}`);
+});
+
+chat.on('leave', (user) => {
+    console.log(`${user} left the chat`);
+});
+
+
+//simulating the chat
+
+chat.join('Alice');
+chat.join('bob');
+
+chat.sendMessage('Alice', 'hey bob, Hello everyone!');
+chat.sendMessage('bob', 'Hi Alice!');
+
+chat.leave('Alice');
+chat.sendMessage('Alice', 'Am I still here?');
+chat.leave('bob');
